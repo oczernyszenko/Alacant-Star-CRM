@@ -1,20 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
 
 <meta charset="UTF-8">
 
 <meta name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover">
+content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>ALACANT STAR CRM</title>
 
-<meta name="description"
-      content="ALACANT STAR — Real Estate Management">
-
 <meta name="theme-color" content="#FFFCF5">
-
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Alacant Star">
@@ -22,8 +18,6 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-
-<!-- SOCIAL PREVIEW -->
 
 <!-- SOCIAL PREVIEW -->
 
@@ -44,11 +38,13 @@
 <style>
 
 :root {
+  color-scheme: light;
+
   --cream: #FFFCF5;
   --white: #FFFFFF;
-  --gold: #FFCA08;
   --blue: #16459C;
   --turquoise: #009FC7;
+  --gold: #FFCA08;
   --pink: #ED4785;
   --lime: #B9D532;
   --red: #EF3935;
@@ -61,66 +57,63 @@
   box-sizing: border-box;
 }
 
-html {
-  width: 100%;
-  min-height: 100%;
-  background: var(--cream);
-}
-
+html,
 body {
   margin: 0;
   width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  color: var(--text);
+
+  background: radial-gradient(
+    ellipse at top,
+    #FFFFFF 0%,
+    var(--cream) 65%,
+    #F5EDDF 100%
+  );
+
   min-height: 100vh;
   min-height: 100dvh;
 
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 
-  padding: 16px;
-  padding-top: max(16px, env(safe-area-inset-top));
-  padding-bottom: max(16px, env(safe-area-inset-bottom));
-
-  font-family: -apple-system, BlinkMacSystemFont,
-               "Segoe UI", Arial, sans-serif;
-
-  color: var(--text);
-
-  background:
-    radial-gradient(
-      ellipse at top,
-      #FFFFFF 0%,
-      #FFFCF5 65%,
-      #F8F3E9 100%
-    );
-
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
 }
+
+/* MAIN APPLICATION */
 
 .app {
   width: 100%;
-  max-width: 380px;
+  max-width: 420px;
   margin: auto;
   text-align: center;
 }
 
 .card {
   width: 100%;
-  padding: 30px 22px 24px;
 
-  background: rgba(255,255,255,.92);
-
-  border: 1px solid var(--border);
+  background: var(--white);
+  border: 1px solid #EEE6D9;
   border-radius: 30px;
 
-  box-shadow:
-    0 15px 50px rgba(90,65,20,.06),
-    0 3px 12px rgba(90,65,20,.025);
+  padding: 24px 22px;
+
+  box-shadow: 0 12px 40px rgba(115, 85, 29, 0.07);
 }
 
-/* ORIGINAL ELEPHANT */
+/* LARGE ORIGINAL ELEPHANT */
 
 .logo-area {
   display: flex;
@@ -128,309 +121,197 @@ body {
   justify-content: center;
 
   width: 100%;
-  height: 190px;
+  height: clamp(150px, 29vh, 235px);
 
-  margin: 0 auto 15px;
+  margin: 0 auto 10px;
 }
 
 .logo {
   display: block;
 
-  width: 260px;
-  height: 185px;
+  width: 100%;
+  height: 100%;
 
-  max-width: 100%;
+  max-width: 320px;
 
   object-fit: contain;
 }
 
 /* BRAND */
 
-.brand {
+h1 {
   margin: 0;
 
   color: var(--blue);
 
-  font-size: clamp(22px, 6.5vw, 29px);
+  font-size: clamp(22px, 6.7vw, 32px);
   font-weight: 800;
-  letter-spacing: 2.5px;
-  line-height: 1.2;
+  line-height: 1.15;
+
+  letter-spacing: 0.015em;
 }
 
 .crm {
-  margin-top: 7px;
-
   color: var(--turquoise);
 
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 7px;
+  font-size: 28px;
+  font-weight: 750;
+
+  margin: 4px 0;
 }
 
 .subtitle {
-  margin-top: 10px;
-
   color: var(--muted);
 
   font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 1.8px;
+  letter-spacing: 0.17em;
 }
 
 /* MOSAIC COLORS */
 
-.mosaic {
+.stripe {
   display: flex;
   justify-content: center;
+
   gap: 5px;
 
-  margin: 23px auto 26px;
+  margin: 20px auto 24px;
 }
 
-.mosaic span {
-  width: 23px;
+.stripe i {
+  width: 25px;
   height: 5px;
-  border-radius: 10px;
-}
 
-.mosaic span:nth-child(1) {
-  background: var(--gold);
-}
-
-.mosaic span:nth-child(2) {
-  background: var(--turquoise);
-}
-
-.mosaic span:nth-child(3) {
-  background: var(--blue);
-}
-
-.mosaic span:nth-child(4) {
-  background: var(--pink);
-}
-
-.mosaic span:nth-child(5) {
-  background: var(--lime);
-}
-
-.mosaic span:nth-child(6) {
-  background: var(--red);
+  border-radius: 8px;
 }
 
 /* BUTTONS */
 
-.button {
+.btn {
   display: flex;
   align-items: center;
   justify-content: center;
-
-  gap: 10px;
 
   width: 100%;
   min-height: 54px;
 
-  padding: 14px 12px;
+  padding: 12px;
 
   border: 0;
   border-radius: 16px;
 
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 700;
+  background: var(--gold);
+  color: var(--text);
+
+  font: inherit;
+  font-weight: 750;
 
   text-decoration: none;
   cursor: pointer;
 
-  transition:
-    transform .15s ease,
-    box-shadow .15s ease;
-
-  -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 
-.button:active {
-  transform: scale(.98);
-}
-
-.button:focus-visible {
-  outline: 3px solid var(--turquoise);
-  outline-offset: 3px;
-}
-
-.button svg {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-}
-
-.primary {
-  background: linear-gradient(
-    135deg,
-    #FFD536,
-    #FFCA08
-  );
-
-  color: #292929;
-
-  box-shadow:
-    0 7px 20px rgba(255,202,8,.23);
-}
-
 .secondary {
-  margin-top: 11px;
+  margin-top: 10px;
 
-  background: #E0F5F5;
-  color: #007D8E;
-}
-
-@media (hover: hover) {
-  .primary:hover {
-    box-shadow:
-      0 9px 24px rgba(255,202,8,.35);
-  }
-
-  .secondary:hover {
-    background: #D1F0F1;
-  }
-}
-
-/* INSTALLATION INSTRUCTIONS */
-
-.instructions {
-  margin-top: 14px;
-  padding: 14px;
-
-  background: var(--cream);
-
+  background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 14px;
 
-  text-align: left;
-  font-size: 13px;
-  line-height: 1.65;
+  color: var(--blue);
 }
 
-.hint {
-  margin-top: 19px;
-
-  font-size: 12px;
-  line-height: 1.6;
-
-  color: var(--muted);
-}
-
-.connection {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  gap: 7px;
-
-  margin-top: 18px;
-
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-
-  border-radius: 50%;
-  background: #82AE35;
-}
-
-.offline .dot {
-  background: var(--red);
-}
-
-.footer {
-  margin-top: 17px;
-
-  color: var(--muted);
-
-  font-size: 9px;
-  letter-spacing: 1.4px;
-  line-height: 1.6;
-}
-
-.hidden {
+[hidden] {
   display: none !important;
 }
 
-/* MOBILE FIRST */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* INFORMATION */
+
+.team {
+  margin: 18px 0 10px;
+
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status {
+  color: #26794C;
+  font-size: 12px;
+}
+
+.status.off {
+  color: #A63A35;
+}
+
+.hint {
+  margin: 12px 0 0;
+
+  color: #655F55;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+footer {
+  margin: 18px 0 0;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* IPHONE AND ANDROID */
 
 @media (max-width: 480px) {
 
-  body {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-
-  .app {
-    max-width: 380px;
-  }
-
   .card {
-    padding: 26px 16px 21px;
+    padding: 20px 16px;
     border-radius: 25px;
   }
 
   .logo-area {
-    height: 125px;
-    margin-bottom: 12px;
+    height: clamp(145px, 29vh, 220px);
   }
 
   .logo {
-    width: 165px;
-    height: 125px;
-  }
-
-  .brand {
-    font-size: clamp(21px, 6.5vw, 28px);
-    letter-spacing: 2px;
-  }
-
-  .mosaic {
-    margin: 19px auto 22px;
-  }
-
-  .button {
-    min-height: 54px;
+    max-width: 290px;
   }
 
 }
+
+/* SMALL SCREENS */
 
 @media (max-height: 650px) {
 
   .card {
-    padding-top: 18px;
-    padding-bottom: 18px;
+    padding: 15px;
   }
 
   .logo-area {
-    height: 105px;
+    height: clamp(110px, 25vh, 165px);
+    margin-bottom: 6px;
   }
 
-  .logo {
-    width: 145px;
-    height: 105px;
+  .stripe {
+    margin: 12px auto;
   }
 
-  .mosaic {
-    margin: 15px auto 18px;
+  .team {
+    margin: 12px 0 8px;
   }
 
-  .hint {
-    margin-top: 13px;
-  }
-
-  .connection {
-    margin-top: 12px;
+  footer {
+    margin-top: 10px;
   }
 
 }
+
+/* INSTALLED APPLICATION */
 
 @media (display-mode: standalone) {
 
@@ -440,15 +321,8 @@ body {
 
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-  .button {
-    transition: none;
-  }
-
-}
-
 </style>
+
 </head>
 
 <body>
@@ -460,17 +334,15 @@ body {
     <div class="logo-area">
 
       <img
-        id="elephant"
         class="logo"
+        id="elephant"
         src="./icon-512.png"
-        alt="ALACANT STAR"
-        width="180"
-        height="140"
+        alt="Мозаичный слон Alacant Star"
       >
 
     </div>
 
-    <h1 class="brand">ALACANT STAR</h1>
+    <h1>ALACANT STAR</h1>
 
     <div class="crm">CRM</div>
 
@@ -478,498 +350,349 @@ body {
       REAL ESTATE MANAGEMENT
     </div>
 
-    <div class="mosaic" aria-hidden="true">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
+    <div class="stripe" aria-hidden="true">
+
+      <i style="background:#16459C"></i>
+      <i style="background:#009FC7"></i>
+      <i style="background:#B9D532"></i>
+      <i style="background:#FFCA08"></i>
+      <i style="background:#EF3935"></i>
+      <i style="background:#ED4785"></i>
+
     </div>
 
     <a
+      class="btn"
       id="openCRM"
-      class="button primary"
       href="https://script.google.com/macros/s/AKfycbymqVruGGSM8IrMF5Y3EUoOUgc3hAF1_RTbKMqUMod9gTiLrRZDuHCZ4UC5m4kqdeRPSg/exec"
     >
-
       Войти в CRM
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M5 12h14"/>
-        <path d="m13 6 6 6-6 6"/>
-      </svg>
-
     </a>
 
     <button
-      id="installButton"
-      class="button secondary"
+      class="btn secondary"
+      id="install"
       type="button"
+      hidden
     >
-
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 3v12"/>
-        <path d="m7 10 5 5 5-5"/>
-        <path d="M4 17v4h16v-4"/>
-      </svg>
-
       Установить приложение
-
     </button>
 
-    <div
-      id="instructions"
-      class="instructions hidden"
+    <p
+      class="hint"
+      id="hint"
       role="status"
-    ></div>
+      hidden
+    ></p>
 
-    <div class="hint">
-      Рабочее пространство команды<br>
-      ALACANT STAR
-    </div>
+    <p class="team">
+      Для команды Alacant Star
+    </p>
 
-    <div class="connection" id="connection">
-
-      <span class="dot"></span>
-
-      <span id="connectionText">
-        Интернет подключён
-      </span>
-
+    <div
+      class="status"
+      id="status"
+      role="status"
+    >
+      ● Интернет подключён
     </div>
 
   </section>
 
-  <footer class="footer">
-    ALACANT STAR · COSTA BLANCA · SPAIN
+  <footer>
+    © ALACANT STAR · Real Estate Management
   </footer>
 
 </main>
 
 <script>
 
-// ========================================
-// ORIGINAL ELEPHANT — TRANSPARENT BACKGROUND
-// ========================================
+/* AUTOMATIC LOGO CROPPING */
 
-function prepareElephant() {
+const logo = document.getElementById('elephant');
 
-  const logo = document.getElementById('elephant');
+function prepareLogo() {
 
-  const source = new Image();
+  try {
 
-  source.onload = function () {
+    const canvas = document.createElement('canvas');
 
-    try {
+    canvas.width = logo.naturalWidth;
+    canvas.height = logo.naturalHeight;
 
-      const canvas = document.createElement('canvas');
+    if (!canvas.width || !canvas.height) return;
 
-      canvas.width = source.naturalWidth;
-      canvas.height = source.naturalHeight;
+    const ctx = canvas.getContext('2d');
 
-      const ctx = canvas.getContext('2d', {
-        willReadFrequently: true
-      });
+    ctx.drawImage(logo, 0, 0);
 
-      ctx.drawImage(source, 0, 0);
+    const image = ctx.getImageData(
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
 
-      const w = canvas.width;
-      const h = canvas.height;
+    const data = image.data;
 
-      const image = ctx.getImageData(0, 0, w, h);
-      const data = image.data;
+    let left = canvas.width;
+    let right = -1;
+    let top = canvas.height;
+    let bottom = -1;
 
-      const visited = new Uint8Array(w * h);
-      const queue = new Int32Array(w * h);
+    for (let y = 0; y < canvas.height; y++) {
 
-      let head = 0;
-      let tail = 0;
+      for (let x = 0; x < canvas.width; x++) {
 
-      function add(x, y) {
+        const i = (y * canvas.width + x) * 4;
+
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const a = data[i + 3];
+
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
 
         if (
-          x < 0 || y < 0 ||
-          x >= w || y >= h
-        ) return;
+          a > 100 &&
+          (max - min > 45 || max < 170)
+        ) {
 
-        const p = y * w + x;
+          left = Math.min(left, x);
+          right = Math.max(right, x);
 
-        if (visited[p]) return;
-
-        visited[p] = 1;
-
-        const i = p * 4;
-
-        const dark =
-          Math.max(
-            data[i],
-            data[i + 1],
-            data[i + 2]
-          ) < 45;
-
-        if (dark || data[i + 3] === 0) {
-
-          data[i + 3] = 0;
-          queue[tail++] = p;
+          top = Math.min(top, y);
+          bottom = Math.max(bottom, y);
 
         }
 
       }
-
-      // Remove only dark background
-      // connected to the outside edges.
-
-      for (let x = 0; x < w; x++) {
-        add(x, 0);
-        add(x, h - 1);
-      }
-
-      for (let y = 0; y < h; y++) {
-        add(0, y);
-        add(w - 1, y);
-      }
-
-      while (head < tail) {
-
-        const p = queue[head++];
-
-        const x = p % w;
-        const y = Math.floor(p / w);
-
-        add(x - 1, y);
-        add(x + 1, y);
-        add(x, y - 1);
-        add(x, y + 1);
-
-      }
-
-      ctx.putImageData(image, 0, 0);
-
-      // Crop empty transparent space.
-
-      let minX = w;
-      let minY = h;
-      let maxX = -1;
-      let maxY = -1;
-
-      for (let y = 0; y < h; y++) {
-
-        for (let x = 0; x < w; x++) {
-
-          const i = (y * w + x) * 4;
-
-          if (data[i + 3] > 30) {
-
-            minX = Math.min(minX, x);
-            minY = Math.min(minY, y);
-
-            maxX = Math.max(maxX, x);
-            maxY = Math.max(maxY, y);
-
-          }
-
-        }
-
-      }
-
-      if (maxX < minX || maxY < minY) return;
-
-      const padding = 4;
-
-      minX = Math.max(0, minX - padding);
-      minY = Math.max(0, minY - padding);
-
-      maxX = Math.min(w - 1, maxX + padding);
-      maxY = Math.min(h - 1, maxY + padding);
-
-      const cropped = document.createElement('canvas');
-
-      cropped.width = maxX - minX + 1;
-      cropped.height = maxY - minY + 1;
-
-      const croppedCtx = cropped.getContext('2d');
-
-      croppedCtx.drawImage(
-        canvas,
-        minX,
-        minY,
-        cropped.width,
-        cropped.height,
-        0,
-        0,
-        cropped.width,
-        cropped.height
-      );
-
-      logo.src = cropped.toDataURL('image/png');
-
-    } catch (error) {
-
-      console.warn('Logo:', error);
-
-      // Keep original image if processing fails.
 
     }
 
-  };
+    if (right <= left || bottom <= top) return;
 
-  source.src = './icon-512.png';
+    const padding = 5;
+
+    left = Math.max(0, left - padding);
+    top = Math.max(0, top - padding);
+
+    right = Math.min(
+      canvas.width - 1,
+      right + padding
+    );
+
+    bottom = Math.min(
+      canvas.height - 1,
+      bottom + padding
+    );
+
+    const result = document.createElement('canvas');
+
+    result.width = right - left + 1;
+    result.height = bottom - top + 1;
+
+    const resultCtx = result.getContext('2d');
+
+    resultCtx.drawImage(
+      canvas,
+      left,
+      top,
+      result.width,
+      result.height,
+      0,
+      0,
+      result.width,
+      result.height
+    );
+
+    logo.src = result.toDataURL('image/png');
+
+  } catch (error) {
+
+    console.warn('Logo preparation:', error);
+
+  }
 
 }
 
+if (logo.complete) {
 
-// ========================================
-// PWA INSTALLATION
-// ========================================
+  prepareLogo();
 
-let installPrompt = null;
+} else {
 
-const installButton =
-  document.getElementById('installButton');
-
-const instructions =
-  document.getElementById('instructions');
-
-const standalone =
-  window.matchMedia('(display-mode: standalone)');
-
-const isIOS =
-  /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
-  (
-    navigator.platform === 'MacIntel' &&
-    navigator.maxTouchPoints > 1
+  logo.addEventListener(
+    'load',
+    prepareLogo,
+    { once: true }
   );
 
-function isInstalled() {
+}
 
-  return standalone.matches ||
-         navigator.standalone === true;
+/* APPLICATION INSTALLATION */
+
+const install = document.getElementById('install');
+const hint = document.getElementById('hint');
+const status = document.getElementById('status');
+
+let deferredPrompt = null;
+
+function isStandalone() {
+
+  return (
+    window.matchMedia(
+      '(display-mode: standalone)'
+    ).matches ||
+    navigator.standalone === true
+  );
 
 }
 
 function updateInstallButton() {
 
-  installButton.classList.toggle(
-    'hidden',
-    isInstalled()
-  );
+  install.hidden = isStandalone();
 
 }
 
-function showInstructions(html) {
-
-  instructions.innerHTML = html;
-
-  instructions.classList.remove('hidden');
-
-}
+updateInstallButton();
 
 window.addEventListener(
   'beforeinstallprompt',
-  event => {
+  function(event) {
 
     event.preventDefault();
 
-    installPrompt = event;
+    deferredPrompt = event;
 
     updateInstallButton();
 
   }
 );
 
-installButton.addEventListener(
+window.addEventListener(
+  'appinstalled',
+  function() {
+
+    deferredPrompt = null;
+
+    install.hidden = true;
+    hint.hidden = true;
+
+  }
+);
+
+install.addEventListener(
   'click',
-  async () => {
+  async function() {
 
-    if (isInstalled()) return;
+    if (deferredPrompt) {
 
-    if (installPrompt) {
+      const prompt = deferredPrompt;
+
+      deferredPrompt = null;
 
       try {
 
-        await installPrompt.prompt();
-
-        const result =
-          await installPrompt.userChoice;
-
-        installPrompt = null;
-
-        if (result.outcome === 'accepted') {
-
-          showInstructions(
-            'Запрос на установку принят.'
-          );
-
-        }
+        await prompt.prompt();
+        await prompt.userChoice;
 
       } catch (error) {
 
-        showInstructions(
-          'Используйте меню браузера для установки приложения.'
-        );
+        console.warn(error);
 
       }
+
+      updateInstallButton();
 
       return;
 
     }
 
-    if (isIOS) {
+    hint.hidden = false;
 
-      showInstructions(
-
-        '<strong>Установка на iPhone или iPad</strong><br>' +
-
-        '1. Нажмите «Поделиться».<br>' +
-
-        '2. Выберите «На экран Домой».<br>' +
-
-        '3. Нажмите «Добавить».<br><br>' +
-
-        'Если этой функции нет, откройте страницу в Safari.'
-
+    const isAppleMobile =
+      /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (
+        navigator.platform === 'MacIntel' &&
+        navigator.maxTouchPoints > 1
       );
+
+    if (isAppleMobile) {
+
+      hint.textContent =
+        'В Safari нажмите «Поделиться» → «На экран Домой».';
 
     } else {
 
-      showInstructions(
-
-        '<strong>Установка приложения</strong><br>' +
-
-        'Откройте меню браузера и выберите ' +
-
-        '«Установить приложение» или ' +
-
-        '«Добавить на главный экран», если доступно.'
-
-      );
+      hint.textContent =
+        'Откройте меню браузера и выберите установку приложения или добавление на главный экран, если доступно.';
 
     }
 
   }
 );
 
-window.addEventListener(
-  'appinstalled',
-  () => {
+/* INTERNET CONNECTION */
 
-    installPrompt = null;
-
-    installButton.classList.add('hidden');
-
-    instructions.classList.add('hidden');
-
-  }
-);
-
-if (standalone.addEventListener) {
-
-  standalone.addEventListener(
-    'change',
-    updateInstallButton
-  );
-
-}
-
-
-// ========================================
-// INTERNET CONNECTION
-// ========================================
-
-function updateConnection() {
+function updateOnlineStatus() {
 
   const online = navigator.onLine;
 
-  document.getElementById('connection')
-    .classList.toggle('offline', !online);
+  status.textContent = online
+    ? '● Интернет подключён'
+    : '● Нет подключения к интернету';
 
-  document.getElementById('connectionText')
-    .textContent = online
-
-      ? 'Интернет подключён'
-
-      : 'Нет подключения к интернету';
+  status.classList.toggle('off', !online);
 
 }
 
 window.addEventListener(
   'online',
-  updateConnection
+  updateOnlineStatus
 );
 
 window.addEventListener(
   'offline',
-  updateConnection
+  updateOnlineStatus
 );
 
+updateOnlineStatus();
+
 document.getElementById('openCRM')
-  .addEventListener('click', event => {
+  .addEventListener('click', function(event) {
 
     if (!navigator.onLine) {
 
       event.preventDefault();
 
-      showInstructions(
-        'Для работы CRM необходимо подключение к интернету.'
-      );
+      hint.hidden = false;
+
+      hint.textContent =
+        'Для входа в CRM подключитесь к интернету.';
 
     }
 
   });
 
-
-// ========================================
-// SERVICE WORKER
-// ========================================
+/* SERVICE WORKER */
 
 if ('serviceWorker' in navigator) {
 
-  window.addEventListener('load', () => {
+  window.addEventListener('load', function() {
 
     navigator.serviceWorker
-
       .register('./sw.js')
+      .catch(function(error) {
 
-      .catch(error => {
-
-        console.warn(
-          'Service Worker:',
-          error
-        );
+        console.warn('Service Worker:', error);
 
       });
 
   });
 
 }
-
-
-// ========================================
-// START
-// ========================================
-
-prepareElephant();
-
-updateInstallButton();
-
-updateConnection();
 
 </script>
 
