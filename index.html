@@ -1,1 +1,837 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
 
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>ALACANT STAR CRM</title>
+
+<meta name="description"
+      content="ALACANT STAR — Real Estate Management">
+
+<meta name="theme-color" content="#FFFCF5">
+
+<meta name="apple-mobile-web-app-capable"
+      content="yes">
+
+<meta name="apple-mobile-web-app-status-bar-style"
+      content="default">
+
+<meta name="apple-mobile-web-app-title"
+      content="Alacant Star">
+
+<link rel="manifest" href="./manifest.json">
+
+<link rel="icon" href="./icon-192.png">
+
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<!-- ПРЕВЬЮ СОЦИАЛЬНЫХ СЕТЕЙ -->
+
+<meta property="og:type" content="website">
+
+<meta property="og:title"
+      content="ALACANT STAR CRM">
+
+<meta property="og:description"
+      content="Real Estate Management">
+
+<meta property="og:url"
+      content="https://oczernyszenko.github.io/Alacant-Star-CRM/">
+
+<meta property="og:image"
+      content="https://oczernyszenko.github.io/Alacant-Star-CRM/icon-512.png">
+
+<meta property="og:image:width" content="512">
+
+<meta property="og:image:height" content="512">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title" content="ALACANT STAR CRM">
+
+<meta name="twitter:description"
+      content="Real Estate Management">
+
+<meta name="twitter:image"
+      content="https://oczernyszenko.github.io/Alacant-Star-CRM/icon-512.png">
+
+<style>
+
+:root {
+
+  --cream: #FFFCF5;
+  --white: #FFFFFF;
+  --gold: #FFCA08;
+  --blue: #16459C;
+  --turquoise: #009FC7;
+  --pink: #ED4785;
+  --lime: #B9D532;
+  --red: #EF3935;
+  --text: #292929;
+  --muted: #89847B;
+  --border: #E8DFCF;
+
+}
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+html, body {
+
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  background: var(--cream);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+
+}
+
+body {
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  padding-top: max(24px, env(safe-area-inset-top));
+
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+
+}
+
+.app {
+
+  width: 100%;
+  max-width: 430px;
+
+  text-align: center;
+
+}
+
+.card {
+
+  background: var(--white);
+
+  border: 1px solid var(--border);
+
+  border-radius: 30px;
+
+  padding: 35px 26px 28px;
+
+  box-shadow: 0 16px 55px rgba(65, 50, 20, .07);
+
+}
+
+.logo {
+
+  display: block;
+
+  width: 190px;
+  height: 190px;
+
+  object-fit: contain;
+
+  margin: 0 auto 18px;
+
+  border-radius: 35px;
+
+}
+
+.brand {
+
+  font-size: clamp(24px, 6vw, 32px);
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  color: var(--blue);
+
+  margin: 0;
+
+}
+
+.crm {
+
+  color: var(--turquoise);
+
+  font-size: 15px;
+
+  font-weight: bold;
+
+  letter-spacing: 7px;
+
+  margin: 9px 0;
+
+}
+
+.subtitle {
+
+  font-size: 12px;
+
+  letter-spacing: 2px;
+
+  color: var(--muted);
+
+  margin-top: 12px;
+
+}
+
+.mosaic {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: 5px;
+
+  margin: 24px auto 28px;
+
+}
+
+.mosaic span {
+
+  width: 27px;
+
+  height: 6px;
+
+  border-radius: 6px;
+
+}
+
+.mosaic span:nth-child(1) {
+
+  background: var(--gold);
+
+}
+
+.mosaic span:nth-child(2) {
+
+  background: var(--turquoise);
+
+}
+
+.mosaic span:nth-child(3) {
+
+  background: var(--blue);
+
+}
+
+.mosaic span:nth-child(4) {
+
+  background: var(--pink);
+
+}
+
+.mosaic span:nth-child(5) {
+
+  background: var(--lime);
+
+}
+
+.mosaic span:nth-child(6) {
+
+  background: var(--red);
+
+}
+
+.button {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: 100%;
+
+  min-height: 54px;
+
+  padding: 15px 18px;
+
+  border: none;
+
+  border-radius: 15px;
+
+  font-family: inherit;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: transform .15s, opacity .15s;
+
+  -webkit-tap-highlight-color: transparent;
+
+}
+
+.button:active {
+
+  transform: scale(.98);
+
+}
+
+.button:focus-visible {
+
+  outline: 3px solid var(--turquoise);
+
+  outline-offset: 3px;
+
+}
+
+.primary {
+
+  background: var(--gold);
+
+  color: var(--text);
+
+  box-shadow: 0 6px 16px rgba(255, 202, 8, .22);
+
+}
+
+.secondary {
+
+  margin-top: 12px;
+
+  background: #E2F7F7;
+
+  color: #007F91;
+
+}
+
+.hint {
+
+  margin-top: 18px;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+
+  color: var(--muted);
+
+}
+
+.instructions {
+
+  margin-top: 15px;
+
+  padding: 15px;
+
+  background: var(--cream);
+
+  border: 1px solid var(--border);
+
+  border-radius: 15px;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+
+  text-align: left;
+
+}
+
+.connection {
+
+  margin-top: 22px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 7px;
+
+  font-size: 11px;
+
+  color: var(--muted);
+
+}
+
+.dot {
+
+  width: 8px;
+
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: #82AE35;
+
+}
+
+.offline .dot {
+
+  background: var(--red);
+
+}
+
+.footer {
+
+  margin-top: 22px;
+
+  font-size: 11px;
+
+  letter-spacing: 1.4px;
+
+  color: var(--muted);
+
+}
+
+.hidden {
+
+  display: none !important;
+
+}
+
+@media (max-width: 450px) {
+
+  body {
+
+    padding: 16px;
+
+  }
+
+  .card {
+
+    padding: 30px 20px 24px;
+
+    border-radius: 25px;
+
+  }
+
+  .logo {
+
+    width: 160px;
+
+    height: 160px;
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .button {
+
+    transition: none;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="app">
+
+  <section class="card">
+
+    <img
+
+      class="logo"
+
+      src="./icon-512.png"
+
+      alt="ALACANT STAR"
+
+      width="190"
+
+      height="190"
+
+    >
+
+    <h1 class="brand">
+
+      ALACANT STAR
+
+    </h1>
+
+    <div class="crm">
+
+      CRM
+
+    </div>
+
+    <div class="subtitle">
+
+      REAL ESTATE MANAGEMENT
+
+    </div>
+
+    <div class="mosaic" aria-hidden="true">
+
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+
+    </div>
+
+    <a
+
+      id="openCRM"
+
+      class="button primary"
+
+      href="https://script.google.com/macros/s/AKfycbymqVruGGSM8IrMF5Y3EUoOUgc3hAF1_RTbKMqUMod9gTiLrRZDuHCZ4UC5m4kqdeRPSg/exec"
+
+    >
+
+      Войти в CRM &nbsp; →
+
+    </a>
+
+    <button
+
+      id="installButton"
+
+      class="button secondary"
+
+      type="button"
+
+    >
+
+      ↓ Установить приложение
+
+    </button>
+
+    <div
+
+      id="instructions"
+
+      class="instructions hidden"
+
+      role="status"
+
+    ></div>
+
+    <div class="hint">
+
+      Рабочее пространство команды<br>
+
+      ALACANT STAR
+
+    </div>
+
+    <div class="connection" id="connection">
+
+      <span class="dot"></span>
+
+      <span id="connectionText">
+
+        Интернет подключён
+
+      </span>
+
+    </div>
+
+  </section>
+
+  <footer class="footer">
+
+    ALACANT STAR · COSTA BLANCA · SPAIN
+
+  </footer>
+
+</main>
+
+<script>
+
+// =====================================
+// УСТАНОВКА PWA
+// =====================================
+
+let installPrompt = null;
+
+const installButton =
+
+  document.getElementById('installButton');
+
+const instructions =
+
+  document.getElementById('instructions');
+
+const standalone = window.matchMedia(
+
+  '(display-mode: standalone)'
+
+);
+
+const isIOS =
+
+  /iPad|iPhone|iPod/i.test(navigator.userAgent) ||
+
+  (
+
+    navigator.platform === 'MacIntel' &&
+
+    navigator.maxTouchPoints > 1
+
+  );
+
+
+function isInstalled() {
+
+  return standalone.matches ||
+
+    navigator.standalone === true;
+
+}
+
+
+function updateInstallButton() {
+
+  installButton.classList.toggle(
+
+    'hidden',
+
+    isInstalled()
+
+  );
+
+}
+
+
+window.addEventListener(
+
+  'beforeinstallprompt',
+
+  event => {
+
+    event.preventDefault();
+
+    installPrompt = event;
+
+    updateInstallButton();
+
+  }
+
+);
+
+
+installButton.addEventListener(
+
+  'click',
+
+  async () => {
+
+    if (isInstalled()) return;
+
+    if (installPrompt) {
+
+      try {
+
+        await installPrompt.prompt();
+
+        const result = await installPrompt.userChoice;
+
+        installPrompt = null;
+
+        if (result.outcome === 'accepted') {
+
+          instructions.textContent =
+
+            'Установка приложения подтверждена.';
+
+          instructions.classList.remove('hidden');
+
+        }
+
+      } catch (error) {
+
+        instructions.textContent =
+
+          'Используйте меню браузера для установки приложения.';
+
+        instructions.classList.remove('hidden');
+
+      }
+
+      return;
+
+    }
+
+    if (isIOS) {
+
+      instructions.innerHTML =
+
+        '<strong>Установка на iPhone или iPad</strong><br>' +
+
+        '1. Откройте меню «Поделиться».<br>' +
+
+        '2. Выберите «На экран Домой».<br>' +
+
+        '3. Нажмите «Добавить».<br><br>' +
+
+        'Если такой функции нет, откройте страницу в Safari.';
+
+    } else {
+
+      instructions.innerHTML =
+
+        '<strong>Установка приложения</strong><br>' +
+
+        'Откройте меню браузера и выберите ' +
+
+        '«Установить приложение» или ' +
+
+        '«Добавить на главный экран», если доступно.';
+
+    }
+
+    instructions.classList.remove('hidden');
+
+  }
+
+);
+
+
+window.addEventListener(
+
+  'appinstalled',
+
+  () => {
+
+    installPrompt = null;
+
+    installButton.classList.add('hidden');
+
+    instructions.classList.add('hidden');
+
+  }
+
+);
+
+
+if (standalone.addEventListener) {
+
+  standalone.addEventListener(
+
+    'change',
+
+    updateInstallButton
+
+  );
+
+}
+
+
+// =====================================
+// ПОДКЛЮЧЕНИЕ К ИНТЕРНЕТУ
+// =====================================
+
+function updateConnection() {
+
+  const online = navigator.onLine;
+
+  document.getElementById('connection')
+
+    .classList.toggle('offline', !online);
+
+  document.getElementById('connectionText')
+
+    .textContent = online
+
+      ? 'Интернет подключён'
+
+      : 'Нет подключения к интернету';
+
+}
+
+
+window.addEventListener(
+
+  'online',
+
+  updateConnection
+
+);
+
+window.addEventListener(
+
+  'offline',
+
+  updateConnection
+
+);
+
+
+document.getElementById('openCRM')
+
+  .addEventListener('click', event => {
+
+    if (!navigator.onLine) {
+
+      event.preventDefault();
+
+      instructions.textContent =
+
+        'Для работы CRM необходимо подключение к интернету.';
+
+      instructions.classList.remove('hidden');
+
+    }
+
+  });
+
+
+// =====================================
+// SERVICE WORKER
+// =====================================
+
+if ('serviceWorker' in navigator) {
+
+  window.addEventListener('load', () => {
+
+    navigator.serviceWorker
+
+      .register('./sw.js')
+
+      .catch(error => {
+
+        console.warn(
+
+          'Service Worker:',
+
+          error
+
+        );
+
+      });
+
+  });
+
+}
+
+
+updateInstallButton();
+
+updateConnection();
+
+</script>
+
+</body>
+</html>
