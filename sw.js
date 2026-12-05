@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alacant-star-v1';
+const CACHE_NAME = 'alacant-star-v2';
 
 const ASSETS = [
   './',
