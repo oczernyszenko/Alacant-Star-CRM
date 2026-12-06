@@ -1,12 +1,9 @@
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport"
-content="width=device-width, initial-scale=1, viewport-fit=cover">
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>ALACANT STAR CRM</title>
 
@@ -18,8 +15,6 @@ content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-
-<!-- SOCIAL PREVIEW -->
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="ALACANT STAR CRM">
@@ -35,19 +30,14 @@ content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="twitter:description" content="Real Estate Management">
 <meta name="twitter:image" content="https://oczernyszenko.github.io/Alacant-Star-CRM/preview.jpg">
 
-<style>
+<link rel="preconnect" href="https://script.google.com">
 
+<style>
 :root {
   color-scheme: light;
-
   --cream: #FFFCF5;
-  --white: #FFFFFF;
   --blue: #16459C;
-  --turquoise: #009FC7;
   --gold: #FFCA08;
-  --pink: #ED4785;
-  --lime: #B9D532;
-  --red: #EF3935;
   --text: #292929;
   --muted: #827D73;
   --border: #E8DFCF;
@@ -57,168 +47,100 @@ content="width=device-width, initial-scale=1, viewport-fit=cover">
   box-sizing: border-box;
 }
 
-html,
-body {
+html, body {
   margin: 0;
   width: 100%;
-  max-width: 100%;
   overflow-x: hidden;
 }
 
 body {
-  font-family: system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
-
-  color: var(--text);
-
-  background: radial-gradient(
-    ellipse at top,
-    #FFFFFF 0%,
-    var(--cream) 65%,
-    #F5EDDF 100%
-  );
-
   min-height: 100vh;
   min-height: 100dvh;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  padding:
-    max(12px, env(safe-area-inset-top))
-    max(12px, env(safe-area-inset-right))
-    max(12px, env(safe-area-inset-bottom))
-    max(12px, env(safe-area-inset-left));
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  padding: 16px;
 }
-
-/* MAIN APPLICATION */
 
 .app {
   width: 100%;
-  max-width: 420px;
-  margin: auto;
+  max-width: 400px;
   text-align: center;
 }
 
 .card {
-  width: 100%;
-
-  background: var(--white);
-  border: 1px solid #EEE6D9;
-  border-radius: 30px;
-
-  padding: 24px 22px;
-
-  box-shadow: 0 12px 40px rgba(115, 85, 29, 0.07);
-}
-
-/* LARGE ORIGINAL ELEPHANT */
-
-.logo-area {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 100%;
-  height: clamp(150px, 29vh, 235px);
-
-  margin: 0 auto 10px;
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 28px;
 }
 
 .logo {
   display: block;
-
   width: 100%;
-  height: 100%;
-
-  max-width: 320px;
-
+  max-width: 280px;
+  height: clamp(150px, 30vh, 250px);
   object-fit: contain;
+  margin: 0 auto 16px;
 }
-
-/* BRAND */
-
-h1 {
-  margin: 0;
-
-  color: var(--blue);
-
-  font-size: clamp(22px, 6.7vw, 32px);
-  font-weight: 800;
-  line-height: 1.15;
-
-  letter-spacing: 0.015em;
-}
-
-.crm {
-  color: var(--turquoise);
-
-  font-size: 28px;
-  font-weight: 750;
-
-  margin: 4px 0;
-}
-
-.subtitle {
-  color: var(--muted);
-
-  font-size: 10px;
-  letter-spacing: 0.17em;
-}
-
-/* MOSAIC COLORS */
 
 .stripe {
-  display: flex;
-  justify-content: center;
-
-  gap: 5px;
-
-  margin: 20px auto 24px;
-}
-
-.stripe i {
-  width: 25px;
   height: 5px;
-
+  max-width: 180px;
+  margin: 12px auto 24px;
   border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    #16459C,
+    #009FC7,
+    #B9D532,
+    #FFCA08,
+    #EF3935,
+    #ED4785
+  );
 }
-
-/* BUTTONS */
 
 .btn {
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: 100%;
-  min-height: 54px;
-
+  min-height: 52px;
   padding: 12px;
-
   border: 0;
-  border-radius: 16px;
-
+  border-radius: 15px;
   background: var(--gold);
   color: var(--text);
-
   font: inherit;
   font-weight: 750;
-
   text-decoration: none;
   cursor: pointer;
-
   touch-action: manipulation;
 }
 
 .secondary {
   margin-top: 10px;
-
-  background: var(--white);
+  background: white;
   border: 1px solid var(--border);
-
   color: var(--blue);
+}
+
+.status {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #26794C;
+}
+
+.status.off {
+  color: #A63A35;
+}
+
+.hint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 [hidden] {
@@ -231,135 +153,29 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
-/* INFORMATION */
-
-.team {
-  margin: 18px 0 10px;
-
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.status {
-  color: #26794C;
-  font-size: 12px;
-}
-
-.status.off {
-  color: #A63A35;
-}
-
-.hint {
-  margin: 12px 0 0;
-
-  color: #655F55;
-
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-footer {
-  margin: 18px 0 0;
-
-  color: var(--muted);
-  font-size: 11px;
-}
-
-/* IPHONE AND ANDROID */
-
 @media (max-width: 480px) {
-
   .card {
     padding: 20px 16px;
-    border-radius: 25px;
   }
-
-  .logo-area {
-    height: clamp(145px, 29vh, 220px);
-  }
-
-  .logo {
-    max-width: 290px;
-  }
-
 }
-
-/* SMALL SCREENS */
-
-@media (max-height: 650px) {
-
-  .card {
-    padding: 15px;
-  }
-
-  .logo-area {
-    height: clamp(110px, 25vh, 165px);
-    margin-bottom: 6px;
-  }
-
-  .stripe {
-    margin: 12px auto;
-  }
-
-  .team {
-    margin: 12px 0 8px;
-  }
-
-  footer {
-    margin-top: 10px;
-  }
-
-}
-
-/* INSTALLED APPLICATION */
-
-@media (display-mode: standalone) {
-
-  .card {
-    box-shadow: none;
-  }
-
-}
-
 </style>
-
 </head>
 
 <body>
 
 <main class="app">
-
   <section class="card">
 
-    <div class="logo-area">
+    <img
+      class="logo"
+      src="./icon-512.png"
+      alt="Alacant Star CRM"
+      width="280"
+      height="250"
+      fetchpriority="high"
+    >
 
-      <img
-        class="logo"
-        id="elephant"
-        src="./icon-512.png"
-        alt="Мозаичный слон Alacant Star"
-      >
-
-    </div>
-
-    <h1>ALACANT STAR</h1>
-
-    <div class="crm">CRM</div>
-
-    <div class="subtitle">
-      REAL ESTATE MANAGEMENT
-    </div>
-
-    <div class="stripe" aria-hidden="true">
-
-      <i style="background:#16459C"></i>
-      <i style="background:#009FC7"></i>
-      <i style="background:#B9D532"></i>
-      <i style="background:#FFCA08"></i>
-      <i style="background:#EF3935"></i>
-      <i style="background:#ED4785"></i>
-
-    </div>
+    <div class="stripe" aria-hidden="true"></div>
 
     <a
       class="btn"
@@ -378,266 +194,33 @@ footer {
       Установить приложение
     </button>
 
-    <p
-      class="hint"
-      id="hint"
-      role="status"
-      hidden
-    ></p>
+    <p id="hint" class="hint" role="status" hidden></p>
 
-    <p class="team">
-      Для команды Alacant Star
-    </p>
-
-    <div
-      class="status"
-      id="status"
-      role="status"
-    >
-      ● Интернет подключён
-    </div>
+    <div id="status" class="status" role="status"></div>
 
   </section>
-
-  <footer>
-    © ALACANT STAR · Real Estate Management
-  </footer>
-
 </main>
 
 <script>
+'use strict';
 
-/* AUTOMATIC LOGO CROPPING */
-
-const logo = document.getElementById('elephant');
-
-function prepareLogo() {
-
-  try {
-
-    const canvas = document.createElement('canvas');
-
-    canvas.width = logo.naturalWidth;
-    canvas.height = logo.naturalHeight;
-
-    if (!canvas.width || !canvas.height) return;
-
-    const ctx = canvas.getContext('2d');
-
-    ctx.drawImage(logo, 0, 0);
-
-    const image = ctx.getImageData(
-      0,
-      0,
-      canvas.width,
-      canvas.height
-    );
-
-    const data = image.data;
-
-    let left = canvas.width;
-    let right = -1;
-    let top = canvas.height;
-    let bottom = -1;
-
-    for (let y = 0; y < canvas.height; y++) {
-
-      for (let x = 0; x < canvas.width; x++) {
-
-        const i = (y * canvas.width + x) * 4;
-
-        const r = data[i];
-        const g = data[i + 1];
-        const b = data[i + 2];
-        const a = data[i + 3];
-
-        const max = Math.max(r, g, b);
-        const min = Math.min(r, g, b);
-
-        if (
-          a > 100 &&
-          (max - min > 45 || max < 170)
-        ) {
-
-          left = Math.min(left, x);
-          right = Math.max(right, x);
-
-          top = Math.min(top, y);
-          bottom = Math.max(bottom, y);
-
-        }
-
-      }
-
-    }
-
-    if (right <= left || bottom <= top) return;
-
-    const padding = 5;
-
-    left = Math.max(0, left - padding);
-    top = Math.max(0, top - padding);
-
-    right = Math.min(
-      canvas.width - 1,
-      right + padding
-    );
-
-    bottom = Math.min(
-      canvas.height - 1,
-      bottom + padding
-    );
-
-    const result = document.createElement('canvas');
-
-    result.width = right - left + 1;
-    result.height = bottom - top + 1;
-
-    const resultCtx = result.getContext('2d');
-
-    resultCtx.drawImage(
-      canvas,
-      left,
-      top,
-      result.width,
-      result.height,
-      0,
-      0,
-      result.width,
-      result.height
-    );
-
-    logo.src = result.toDataURL('image/png');
-
-  } catch (error) {
-
-    console.warn('Logo preparation:', error);
-
-  }
-
-}
-
-if (logo.complete) {
-
-  prepareLogo();
-
-} else {
-
-  logo.addEventListener(
-    'load',
-    prepareLogo,
-    { once: true }
-  );
-
-}
-
-/* APPLICATION INSTALLATION */
-
+const openCRM = document.getElementById('openCRM');
 const install = document.getElementById('install');
 const hint = document.getElementById('hint');
 const status = document.getElementById('status');
 
+const standalone =
+  window.matchMedia('(display-mode: standalone)').matches ||
+  navigator.standalone === true;
+
 let deferredPrompt = null;
 
-function isStandalone() {
-
-  return (
-    window.matchMedia(
-      '(display-mode: standalone)'
-    ).matches ||
-    navigator.standalone === true
-  );
-
+function showHint(message) {
+  hint.textContent = message;
+  hint.hidden = false;
 }
-
-function updateInstallButton() {
-
-  install.hidden = isStandalone();
-
-}
-
-updateInstallButton();
-
-window.addEventListener(
-  'beforeinstallprompt',
-  function(event) {
-
-    event.preventDefault();
-
-    deferredPrompt = event;
-
-    updateInstallButton();
-
-  }
-);
-
-window.addEventListener(
-  'appinstalled',
-  function() {
-
-    deferredPrompt = null;
-
-    install.hidden = true;
-    hint.hidden = true;
-
-  }
-);
-
-install.addEventListener(
-  'click',
-  async function() {
-
-    if (deferredPrompt) {
-
-      const prompt = deferredPrompt;
-
-      deferredPrompt = null;
-
-      try {
-
-        await prompt.prompt();
-        await prompt.userChoice;
-
-      } catch (error) {
-
-        console.warn(error);
-
-      }
-
-      updateInstallButton();
-
-      return;
-
-    }
-
-    hint.hidden = false;
-
-    const isAppleMobile =
-      /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-      (
-        navigator.platform === 'MacIntel' &&
-        navigator.maxTouchPoints > 1
-      );
-
-    if (isAppleMobile) {
-
-      hint.textContent =
-        'В Safari нажмите «Поделиться» → «На экран Домой».';
-
-    } else {
-
-      hint.textContent =
-        'Откройте меню браузера и выберите установку приложения или добавление на главный экран, если доступно.';
-
-    }
-
-  }
-);
-
-/* INTERNET CONNECTION */
 
 function updateOnlineStatus() {
-
   const online = navigator.onLine;
 
   status.textContent = online
@@ -645,55 +228,73 @@ function updateOnlineStatus() {
     : '● Нет подключения к интернету';
 
   status.classList.toggle('off', !online);
-
 }
-
-window.addEventListener(
-  'online',
-  updateOnlineStatus
-);
-
-window.addEventListener(
-  'offline',
-  updateOnlineStatus
-);
 
 updateOnlineStatus();
 
-document.getElementById('openCRM')
-  .addEventListener('click', function(event) {
+window.addEventListener('online', updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
 
-    if (!navigator.onLine) {
+install.hidden = standalone;
 
-      event.preventDefault();
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredPrompt = event;
+  install.hidden = standalone;
+});
 
-      hint.hidden = false;
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  install.hidden = true;
+  hint.hidden = true;
+});
 
-      hint.textContent =
-        'Для входа в CRM подключитесь к интернету.';
+install.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    const prompt = deferredPrompt;
+    deferredPrompt = null;
 
+    try {
+      await prompt.prompt();
+      await prompt.userChoice;
+    } catch (error) {
+      console.warn('Installation:', error);
     }
 
-  });
+    return;
+  }
 
-/* SERVICE WORKER */
+  const apple =
+    /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (
+      navigator.platform === 'MacIntel' &&
+      navigator.maxTouchPoints > 1
+    );
+
+  showHint(
+    apple
+      ? 'Нажмите «Поделиться» → «На экран Домой».'
+      : 'Откройте меню браузера и выберите установку приложения.'
+  );
+});
+
+openCRM.addEventListener('click', event => {
+  if (!navigator.onLine) {
+    event.preventDefault();
+    showHint('Подключитесь к интернету.');
+  }
+});
 
 if ('serviceWorker' in navigator) {
-
-  window.addEventListener('load', function() {
-
-    navigator.serviceWorker
-      .register('./sw.js')
-      .catch(function(error) {
-
-        console.warn('Service Worker:', error);
-
-      });
-
-  });
-
+  navigator.serviceWorker
+    .register('./sw.js')
+    .catch(error => console.warn('Service Worker:', error));
 }
 
+if (standalone && navigator.onLine) {
+  openCRM.textContent = 'Открываем CRM…';
+  window.location.replace(openCRM.href);
+}
 </script>
 
 </body>
