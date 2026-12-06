@@ -1,4 +1,6 @@
-const CACHE_NAME = 'alacant-star-v3';
+'use strict';
+
+const CACHE_NAME = 'alacant-star-v4';
 
 const ASSETS = [
   './',
@@ -32,29 +34,44 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  const url = new URL(event.request.url);
+  const request = event.request;
+  const url = new URL(request.url);
 
   if (
-    event.request.method !== 'GET' ||
+    request.method !== 'GET' ||
     url.origin !== self.location.origin ||
     !url.href.startsWith(self.registration.scope)
   ) {
     return;
   }
 
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request, { cache: 'no-cache' })
+        .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  const allowed = ASSETS.some(asset =>
+    new URL(asset, self.registration.scope).href === url.href
+  );
+
+  if (!allowed) return;
+
   event.respondWith(
-    fetch(event.request)
-      .catch(() =>
-        caches.match(event.request)
-          .then(response => {
-            if (response) return response;
+    caches.open(CACHE_NAME).then(async cache => {
+      const cached = await cache.match(request);
 
-            if (event.request.mode === 'navigate') {
-              return caches.match('./index.html');
-            }
+      if (cached) return cached;
 
-            return Response.error();
-          })
-      )
+      const response = await fetch(request);
+
+      if (response.ok) {
+        await cache.put(request, response.clone());
+      }
+
+      return response;
+    })
   );
 });
