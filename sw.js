@@ -1,44 +1,44 @@
 
 const CACHE_PREFIX = 'alacant-star-crm-';
-const CACHE_NAME = CACHE_PREFIX + 'v5';
+const CACHE_NAME = CACHE_PREFIX + 'v6';
 
-const ASSETS = [
+const CORE = [
   './',
   './index.html',
-  './manifest.json',
+  './manifest.json'
+];
+
+const ICONS = [
   './icon-192.png',
   './icon-512.png',
   './icon-192.png?v=2',
   './icon-512.png?v=2'
 ];
 
+const absolute = path =>
+  new URL(path, self.registration.scope).href;
+
 const ASSET_URLS = new Set(
-  ASSETS.map(path =>
-    new URL(path, self.registration.scope).href
-  )
+  [...CORE, ...ICONS].map(absolute)
 );
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
 
-    await cache.addAll([
-      './',
-      './index.html',
-      './manifest.json'
-    ].map(path =>
-      new Request(
-        new URL(path, self.registration.scope),
-        { cache: 'reload' }
+    await cache.addAll(
+      CORE.map(path =>
+        new Request(absolute(path), {
+          cache: 'reload'
+        })
       )
-    ));
+    );
 
     await Promise.allSettled(
-      ASSETS.slice(3).map(path =>
-        cache.add(new Request(
-          new URL(path, self.registration.scope),
-          { cache: 'reload' }
-        ))
+      ICONS.map(path =>
+        cache.add(new Request(absolute(path), {
+          cache: 'reload'
+        }))
       )
     );
 
@@ -51,12 +51,10 @@ self.addEventListener('activate', event => {
     const keys = await caches.keys();
 
     await Promise.all(
-      keys
-        .filter(key =>
-          key.startsWith(CACHE_PREFIX) &&
-          key !== CACHE_NAME
-        )
-        .map(key => caches.delete(key))
+      keys.filter(key =>
+        key.startsWith(CACHE_PREFIX) &&
+        key !== CACHE_NAME
+      ).map(key => caches.delete(key))
     );
 
     await self.clients.claim();
@@ -68,12 +66,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
 
   if (request.method !== 'GET') return;
-
   if (url.origin !== self.location.origin) return;
-
-  if (!url.href.startsWith(
-    self.registration.scope
-  )) return;
+  if (!url.href.startsWith(self.registration.scope)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
@@ -84,24 +78,24 @@ self.addEventListener('fetch', event => {
           cache: 'no-cache'
         });
 
-        if (response.ok) {
-          await cache.put(
-            new URL(
-              './index.html',
-              self.registration.scope
-            ).href,
-            response.clone()
-          );
+        if (response.ok &&
+            [absolute('./'), absolute('./index.html')]
+              .includes(url.href)) {
+          try {
+            await cache.put(
+              absolute('./index.html'),
+              response.clone()
+            );
+          } catch (error) {
+            console.warn('Cache:', error);
+          }
         }
 
         return response;
 
       } catch (error) {
         return await cache.match(
-          new URL(
-            './index.html',
-            self.registration.scope
-          ).href
+          absolute('./index.html')
         ) || Response.error();
       }
     })());
@@ -120,7 +114,11 @@ self.addEventListener('fetch', event => {
     const response = await fetch(request);
 
     if (response.ok) {
-      await cache.put(request, response.clone());
+      try {
+        await cache.put(request, response.clone());
+      } catch (error) {
+        console.warn('Cache:', error);
+      }
     }
 
     return response;
