@@ -2,20 +2,15 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ALACANT STAR CRM</title>
-
 <meta name="theme-color" content="#FFFCF5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Alacant Star">
-
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-
 <meta property="og:type" content="website">
 <meta property="og:title" content="ALACANT STAR CRM">
 <meta property="og:description" content="Real Estate Management">
@@ -24,278 +19,97 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ALACANT STAR CRM">
 <meta name="twitter:description" content="Real Estate Management">
 <meta name="twitter:image" content="https://oczernyszenko.github.io/Alacant-Star-CRM/preview.jpg">
-
 <link rel="preconnect" href="https://script.google.com">
-
 <style>
-:root {
-  color-scheme: light;
-  --cream: #FFFCF5;
-  --blue: #16459C;
-  --gold: #FFCA08;
-  --text: #292929;
-  --muted: #827D73;
-  --border: #E8DFCF;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0;
-  width: 100%;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
-  font-family: system-ui, -apple-system, sans-serif;
-  color: var(--text);
-  background: var(--cream);
-  padding: 16px;
-}
-
-.app {
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
-}
-
-.card {
-  padding: 24px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 28px;
-}
-
-.logo {
-  display: block;
-  width: 100%;
-  max-width: 280px;
-  height: clamp(150px, 30vh, 250px);
-  object-fit: contain;
-  margin: 0 auto 16px;
-}
-
-.stripe {
-  height: 5px;
-  max-width: 180px;
-  margin: 12px auto 24px;
-  border-radius: 8px;
-  background: linear-gradient(
-    90deg,
-    #16459C,
-    #009FC7,
-    #B9D532,
-    #FFCA08,
-    #EF3935,
-    #ED4785
-  );
-}
-
-.btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 52px;
-  padding: 12px;
-  border: 0;
-  border-radius: 15px;
-  background: var(--gold);
-  color: var(--text);
-  font: inherit;
-  font-weight: 750;
-  text-decoration: none;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.secondary {
-  margin-top: 10px;
-  background: white;
-  border: 1px solid var(--border);
-  color: var(--blue);
-}
-
-.status {
-  margin-top: 16px;
-  font-size: 12px;
-  color: #26794C;
-}
-
-.status.off {
-  color: #A63A35;
-}
-
-.hint {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-[hidden] {
-  display: none !important;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 3px;
-}
-
-@media (max-width: 480px) {
-  .card {
-    padding: 20px 16px;
-  }
-}
+:root {color-scheme: light; --cream:#FFFCF5; --blue:#16459C; --gold:#FFCA08; --text:#292929; --muted:#827D73; --border:#E8DFCF;}
+* {box-sizing:border-box;}
+html, body {margin:0;width:100%;overflow-x:hidden;}
+body {min-height:100vh;min-height:100dvh;display:grid;place-items:center;font-family:system-ui,-apple-system,sans-serif;color:var(--text);background:var(--cream);padding:16px;}
+.app {width:100%;max-width:400px;text-align:center;}
+.card {padding:24px;background:white;border:1px solid var(--border);border-radius:28px;}
+.logo {display:block;width:100%;max-width:280px;height:clamp(150px,30vh,250px);object-fit:contain;margin:0 auto 16px;}
+.logo[role="img"] {font-size:80px;align-content:center;}
+.stripe {height:5px;max-width:180px;margin:12px auto 24px;border-radius:8px;background:linear-gradient(90deg,#16459C,#009FC7,#B9D532,#FFCA08,#EF3935,#ED4785);}
+.btn {display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:12px;border:0;border-radius:15px;background:var(--gold);color:var(--text);font:inherit;font-weight:750;text-decoration:none;cursor:pointer;touch-action:manipulation;}
+.secondary {margin-top:10px;background:white;border:1px solid var(--border);color:var(--blue);}
+.status {margin-top:16px;font-size:12px;color:#26794C;}
+.status.off {color:#A63A35;}
+.hint {font-size:13px;line-height:1.5;color:var(--muted);}
+[hidden] {display:none !important;}
+a:focus-visible,button:focus-visible {outline:3px solid var(--blue);outline-offset:3px;}
+@media (max-width:480px) {.card {padding:20px 16px;}}
 </style>
 </head>
-
 <body>
-
-<main class="app">
-  <section class="card">
-
-    <img
-      class="logo"
-      src="./icon-512.png"
-      alt="Alacant Star CRM"
-      width="280"
-      height="250"
-      fetchpriority="high"
-    >
-
-    <div class="stripe" aria-hidden="true"></div>
-
-    <a
-      class="btn"
-      id="openCRM"
-      href="https://script.google.com/macros/s/AKfycbymqVruGGSM8IrMF5Y3EUoOUgc3hAF1_RTbKMqUMod9gTiLrRZDuHCZ4UC5m4kqdeRPSg/exec"
-    >
-      Войти в CRM
-    </a>
-
-    <button
-      class="btn secondary"
-      id="install"
-      type="button"
-      hidden
-    >
-      Установить приложение
-    </button>
-
-    <p id="hint" class="hint" role="status" hidden></p>
-
-    <div id="status" class="status" role="status"></div>
-
-  </section>
-</main>
-
+<main class="app"><section class="card">
+<img class="logo" id="logo" alt="Alacant Star CRM" width="280" height="250" fetchpriority="high" hidden>
+<div id="logoFallback" class="logo" role="img" aria-label="Alacant Star CRM" hidden>🐘</div>
+<div class="stripe" aria-hidden="true"></div>
+<a class="btn" id="openCRM" href="https://script.google.com/macros/s/AKfycbymqVruGGSM8IrMF5Y3EUoOUgc3hAF1_RTbKMqUMod9gTiLrRZDuHCZ4UC5m4kqdeRPSg/exec">Войти в CRM</a>
+<button class="btn secondary" id="install" type="button" hidden>Установить приложение</button>
+<p id="hint" class="hint" role="status" hidden></p>
+<div id="status" class="status" role="status"></div>
+</section></main>
 <script>
 'use strict';
-
 const openCRM = document.getElementById('openCRM');
 const install = document.getElementById('install');
 const hint = document.getElementById('hint');
 const status = document.getElementById('status');
-
-const standalone =
-  window.matchMedia('(display-mode: standalone)').matches ||
-  navigator.standalone === true;
-
+const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 let deferredPrompt = null;
-
-function showHint(message) {
-  hint.textContent = message;
-  hint.hidden = false;
-}
-
+const logo = document.getElementById('logo');
+const logoFallback = document.getElementById('logoFallback');
+const logoSources = ['./icon-512.png?v=2', './icon-192.png?v=2'];
+let logoIndex = 0;
+logo.addEventListener('load', () => {logo.hidden = false; logoFallback.hidden = true;});
+logo.addEventListener('error', () => {
+  logoIndex += 1;
+  if (logoIndex < logoSources.length) logo.src = logoSources[logoIndex];
+  else {logo.hidden = true; logoFallback.hidden = false;}
+});
+if (!standalone || !navigator.onLine) logo.src = logoSources[0];
+function showHint(message) {hint.textContent = message;hint.hidden = false;}
 function updateOnlineStatus() {
   const online = navigator.onLine;
-
-  status.textContent = online
-    ? '● Интернет подключён'
-    : '● Нет подключения к интернету';
-
+  status.textContent = online ? '● Интернет подключён' : '● Нет подключения к интернету';
   status.classList.toggle('off', !online);
 }
-
 updateOnlineStatus();
-
 window.addEventListener('online', updateOnlineStatus);
 window.addEventListener('offline', updateOnlineStatus);
-
 install.hidden = standalone;
-
 window.addEventListener('beforeinstallprompt', event => {
-  event.preventDefault();
-  deferredPrompt = event;
-  install.hidden = standalone;
+  event.preventDefault();deferredPrompt = event;install.hidden = standalone;
 });
-
 window.addEventListener('appinstalled', () => {
-  deferredPrompt = null;
-  install.hidden = true;
-  hint.hidden = true;
+  deferredPrompt = null;install.hidden = true;hint.hidden = true;
 });
-
 install.addEventListener('click', async () => {
   if (deferredPrompt) {
-    const prompt = deferredPrompt;
-    deferredPrompt = null;
-
-    try {
-      await prompt.prompt();
-      await prompt.userChoice;
-    } catch (error) {
-      console.warn('Installation:', error);
-    }
-
+    const prompt = deferredPrompt;deferredPrompt = null;
+    try {await prompt.prompt();await prompt.userChoice;} catch (error) {console.warn('Installation:', error);}
     return;
   }
-
-  const apple =
-    /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-    (
-      navigator.platform === 'MacIntel' &&
-      navigator.maxTouchPoints > 1
-    );
-
-  showHint(
-    apple
-      ? 'Нажмите «Поделиться» → «На экран Домой».'
-      : 'Откройте меню браузера и выберите установку приложения.'
-  );
+  const apple = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  showHint(apple ? 'Нажмите «Поделиться» → «На экран Домой».' : 'Откройте меню браузера и выберите установку приложения.');
 });
-
 openCRM.addEventListener('click', event => {
-  if (!navigator.onLine) {
-    event.preventDefault();
-    showHint('Подключитесь к интернету.');
-  }
+  if (!navigator.onLine) {event.preventDefault();showHint('Подключитесь к интернету.');}
 });
-
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker
-    .register('./sw.js')
-    .catch(error => console.warn('Service Worker:', error));
+  navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Service Worker:', error));
 }
-
 if (standalone && navigator.onLine) {
   openCRM.textContent = 'Открываем CRM…';
   window.location.replace(openCRM.href);
+  // If navigation is blocked, keep the manual link usable.
+  setTimeout(() => {openCRM.textContent = 'Войти в CRM'; if (!logo.getAttribute('src')) logo.src = logoSources[0];}, 1500);
 }
 </script>
-
 </body>
 </html>
