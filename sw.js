@@ -1,6 +1,6 @@
 
 const CACHE_PREFIX = 'alacant-star-crm-';
-const CACHE_NAME = CACHE_PREFIX + 'v7';
+const CACHE_NAME = CACHE_PREFIX + 'v9';
 
 const CORE = [
   './',
